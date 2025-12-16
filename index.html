@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid — NFT Rentals Reimagined</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#14532d',
+              secondary: '#0a3a29',
+              dark: '#000000',
+              surface: '#0b0f0d'
+            },
+            fontFamily: {
+              sans: ['Century Gothic', 'AppleGothic', 'Avant Garde', 'system-ui', 'sans-serif'],
+              display: ['Century Gothic', 'AppleGothic', 'Avant Garde', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Century Gothic', 'AppleGothic', 'Avant Garde', sans-serif;
+        background: radial-gradient(1000px 500px at 10% 10%, rgba(20,83,45,0.22), transparent),
+                    radial-gradient(1000px 500px at 90% 40%, rgba(10,58,41,0.2), transparent),
+                    #000000;
+        color: #e2e8f0;
+      }
+      h1, h2, h3, h4 { font-family: inherit; }
+      /* Custom scrollbar for webkit */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
