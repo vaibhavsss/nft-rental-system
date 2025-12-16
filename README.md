@@ -96,7 +96,9 @@ This is read in `vite.config.ts` and injected as `process.env.GEMINI_API_KEY` (a
 
 ## Flowchart
 
-![NFT Rental Marketplace Flowchart](docs/flowchart.png)
+## System Flowchart
+
+![NFT Rental Marketplace Flowchart](./NFT%20Rental%20Marketplace.png)
 
 
 ## Troubleshooting
