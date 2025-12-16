@@ -95,63 +95,76 @@ This is read in `vite.config.ts` and injected as `process.env.GEMINI_API_KEY` (a
 - Images use seeded `picsum.photos` to avoid CORS/ORB blocks
 
 ## Flowchart
-
-```mermaid
+```
 flowchart TD
-  A[App mounted] --> B[Navbar]
+  %% App boot
+  A[App Mounted] --> B[Navbar]
+
+  %% Navigation
   B -->|Navigate| C[Home]
   B -->|Navigate| D[Marketplace]
   B -->|Navigate| E[Create Listing]
   B -->|Navigate| F[Dashboard]
   B -->|Connect Wallet| G[Wallet State]
 
-  C -->|CTA: Browse Rentals| D
-  C -->|CTA: List an Asset| E
+  %% Home CTAs
+  C -->|Browse Rentals| D
+  C -->|List an Asset| E
 
+  %% Marketplace
   subgraph M[Marketplace]
-    D --> M1[Filters: Availability, Price Min/Max, Tags]
+    D --> M1[Filters: Availability, Price Min Max, Tags]
     M1 --> M2[NFT Grid]
-    M2 -->|Click card| H[NFT Details]
-    M2 -->|Click Rent| R1[handleRent()]
+    M2 -->|View Card| H[NFT Details]
+    M2 -->|Rent NFT| R1[Handle Rent]
   end
 
+  %% Create Listing
   subgraph CL[Create Listing]
     E --> CL1[Upload Image]
-    CL1 --> CL2[analyzeImageForListing()]
-    CL2 --> CL3[Prefill Form: title, desc, price, tags]
-    CL3 -->|Submit| CL4[handleCreateListing()]
+    CL1 --> CL2[Analyze Image for Listing]
+    CL2 --> CL3[Prefill Form: Title, Description, Price, Tags]
+    CL3 -->|Submit| CL4[Handle Create Listing]
   end
 
+  %% Dashboard
   subgraph DB[Dashboard]
     F --> DB1[My Rented NFTs]
     F --> DB2[My Listings]
-    DB1 -->|Click card| H
-    DB2 -->|Click card| H
+    DB1 -->|View Card| H
+    DB2 -->|View Card| H
   end
 
-  subgraph ND[NFT Details]
-    H --> ND1[Info: owner, price, tags, history]
+  %% NFT Details
+  subgraph ND[NFT Details View]
+    H --> ND1[Owner, Price, Tags, History]
     ND1 -->|Rent| R1
-    ND1 -->|Back| D
+    ND1 -->|Back to Marketplace| D
   end
 
-  R1 --> R2{Wallet connected?}
-  R2 -- No --> R3[Alert: Connect wallet]
-  R2 -- Yes --> R4{Network Sepolia?}
-  R4 -- No --> R5[Alert: Switch network]
-  R4 -- Yes --> R6{Confirm rent?}
-  R6 -- No --> R7[Cancel]
-  R6 -- Yes --> R8[Optimistic update: mark rented, set expiry]
-  R8 --> F
-  R8 --> H
+  %% Rent Flow
+  R1 --> R2{Wallet Connected}
+  R2 -- No --> R3[Prompt Connect Wallet]
+  R2 -- Yes --> R4{Correct Network Sepolia}
+  R4 -- No --> R5[Prompt Switch Network]
+  R4 -- Yes --> R6{Confirm Rent}
+  R6 -- No --> R7[Cancel Transaction]
+  R6 -- Yes --> R8[Optimistic Update: Mark Rented, Set Expiry]
 
-  CL4 --> L1[Add new NFT with id]
+  %% Post Rent Navigation
+  R8 --> R9{Post Rent View}
+  R9 -- Dashboard --> F
+  R9 -- NFT Details --> H
+
+  %% Listing Completion
+  CL4 --> L1[Add New NFT with Unique ID]
   L1 --> L2[Navigate to Dashboard]
-  L2 --> L3[Show success confetti]
+  L2 --> L3[Show Success Animation]
 
-  S1[services/mockData.ts → MOCK_NFTS] --> A
-  S2[services/geminiService.ts → analyzeImageForListing] --> CL2
-  T1[types.ts → NFT, PageView, WalletState] --> A
+  %% Data & Services
+  S1[services mockData.ts - MOCK NFTs] --> A
+  S2[services geminiService.ts - Image Analysis] --> CL2
+  T1[types.ts - NFT, PageView, WalletState] --> A
 ```
 
 ## Troubleshooting
